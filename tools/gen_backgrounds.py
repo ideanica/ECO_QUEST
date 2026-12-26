@@ -8,10 +8,16 @@ OUT.mkdir(parents=True, exist_ok=True)
 
 O = "#26352B"
 
+SPIN_CSS = '''<style>
+@keyframes rotor-spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.rotor{transform-origin:0 0;animation:rotor-spin 7s linear infinite}
+@media (prefers-reduced-motion:reduce){.rotor{animation:none}}
+</style>'''
+
 def wrap(w, h, body, vb=None):
     vb = vb or f"0 0 {w} {h}"
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{vb}" width="{w}" height="{h}" '
-            f'preserveAspectRatio="xMidYMid slice" fill="none" stroke-linecap="round" stroke-linejoin="round">{body}</svg>\n')
+            f'preserveAspectRatio="xMidYMid slice" fill="none" stroke-linecap="round" stroke-linejoin="round">{SPIN_CSS}{body}</svg>\n')
 
 def cloud(x, y, s=1.0, op=1.0):
     return f'''<g transform="translate({x} {y}) scale({s})" opacity="{op}">
@@ -42,12 +48,15 @@ def bush(x, y, s=1.0, color="#63B95D"):
 </g>'''
 
 def turbine(x, y, s=1.0, rot=0):
+    delay = -round((rot % 360) / 360 * 7, 2)
     return f'''<g transform="translate({x} {y}) scale({s})">
   <path d="M-4 0 0 -150h8L14 0H-4Z" fill="#F4F6F3" stroke="#5D6B75" stroke-width="4"/>
-  <g transform="rotate({rot})">
-    <path d="M0 0C-8 -28 -6 -66 -2 -92 4 -66 6 -28 0 0Z" fill="#FFFFFF" stroke="#5D6B75" stroke-width="4"/>
-    <path d="M0 0C-8 -28 -6 -66 -2 -92 4 -66 6 -28 0 0Z" fill="#FFFFFF" stroke="#5D6B75" stroke-width="4" transform="rotate(120)"/>
-    <path d="M0 0C-8 -28 -6 -66 -2 -92 4 -66 6 -28 0 0Z" fill="#FFFFFF" stroke="#5D6B75" stroke-width="4" transform="rotate(240)"/>
+  <g transform="translate(0 -150)">
+    <g class="rotor" style="animation-delay:{delay}s">
+      <path d="M0 0C-8 -28 -6 -66 -2 -92 4 -66 6 -28 0 0Z" fill="#FFFFFF" stroke="#5D6B75" stroke-width="4"/>
+      <path d="M0 0C-8 -28 -6 -66 -2 -92 4 -66 6 -28 0 0Z" fill="#FFFFFF" stroke="#5D6B75" stroke-width="4" transform="rotate(120)"/>
+      <path d="M0 0C-8 -28 -6 -66 -2 -92 4 -66 6 -28 0 0Z" fill="#FFFFFF" stroke="#5D6B75" stroke-width="4" transform="rotate(240)"/>
+    </g>
   </g>
   <circle cx="0" cy="-150" r="8" fill="#FFC857" stroke="{O}" stroke-width="4"/>
 </g>'''
@@ -92,7 +101,7 @@ cover = f'''
 <path d="M0 520C220 420 380 460 620 450c260-12 400-100 640-80 180 14 260 70 340 96v180H0V520Z" fill="#BCE6D2"/>
 <path d="M0 560c260-70 480-30 700-52 280-28 520-106 900-36v150H0V560Z" fill="#9AD8B5"/>
 <!-- turbines -->
-{turbine(1330, 470, 1.2, 18)}{turbine(1470, 500, .9, 65)}{turbine(1180, 500, .75, 40)}
+{turbine(900, 480, .95, 15)}{turbine(1015, 490, 1.1, 55)}{turbine(1115, 485, .8, 100)}
 <!-- eco town -->
 {house(880, 560, 1.15, "#FFF7E6", "#E2724E", True)}
 {house(1010, 545, .85, "#FDF3D9", "#4F9FC8", True)}
@@ -106,7 +115,6 @@ cover = f'''
 <path d="M820 720c40-6 84-16 128-22M720 760c30-4 62-10 94-16M660 800c26-4 52-8 78-14" stroke="#FFFFFF" stroke-width="5" opacity="0.65"/>
 <!-- foreground meadow -->
 <path d="M0 790c240-60 480-46 700-16 220 30 520 34 900-30v156H0V790Z" fill="url(#meadow)"/>
-{turbine(1480, 760, 1.05, 5)}
 {tree(60, 800, 1.45)}{tree(180, 760, 1.05, "pine")}{tree(1180, 830, 1.35)}{tree(1260, 790, .95, "pine")}{tree(560, 840, 1.2)}{tree(1450, 850, 1.2)}
 {bush(300, 860, 1.3)}{bush(1000, 860, 1.1)}{bush(700, 870, .9)}
 {flower(240, 845)}{flower(280, 862, "#FF9EB5")}{flower(1020, 850, "#FF9EB5")}{flower(960, 870)}{flower(1300, 870)}{flower(110, 870, "#FF9EB5")}

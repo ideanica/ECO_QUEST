@@ -1,4 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 620" width="1000" height="620" preserveAspectRatio="xMidYMid slice" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 620" width="1000" height="620" preserveAspectRatio="xMidYMid slice" fill="none" stroke-linecap="round" stroke-linejoin="round"><style>
+@keyframes rotor-spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.rotor{transform-origin:0 0;animation:rotor-spin 7s linear infinite}
+@media (prefers-reduced-motion:reduce){.rotor{animation:none}}
+</style>
 <defs>
   <linearGradient id="fsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CDEFF7"/><stop offset="0.55" stop-color="#EAF8E2"/><stop offset="1" stop-color="#FFF7E6"/></linearGradient>
   <linearGradient id="fground" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9BDD8C"/><stop offset="1" stop-color="#4FA95A"/></linearGradient>
