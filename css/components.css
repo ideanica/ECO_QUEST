@@ -38,7 +38,7 @@
   padding-top: 44px;
   padding-bottom: 64px;
 }
-.cover-copy { max-width: 580px; position: relative; z-index: 2; }
+.cover-copy { max-width: 640px; position: relative; z-index: 2; }
 .cover-eyebrow { background: #fff; border-color: var(--ink); box-shadow: 0 3px 0 rgba(38, 53, 43, 0.2); }
 
 .cover-title { margin-top: 18px; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
@@ -91,23 +91,27 @@
 
 .cover-stats {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+  flex-wrap: nowrap;
+  gap: 5px;
   margin-top: 22px;
 }
 .cover-hello,
 .cover-stat {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 6px 13px;
-  font-size: 0.86rem;
+  flex: 0 1 auto;
+  min-width: 0;
+  gap: 4px;
+  padding: 5px 8px;
+  font-size: 0.7rem;
   font-weight: 700;
+  white-space: nowrap;
   background: rgba(255, 255, 255, 0.9);
   border: 2px solid rgba(38, 53, 43, 0.28);
   border-radius: var(--radius-pill);
   color: var(--green-900);
 }
+.cover-stats .inline-icon { width: 14px; height: 14px; }
 .cover-hello { background: var(--green-100); border-color: var(--green-600); }
 
 .cover-art { position: relative; align-self: stretch; min-height: 440px; z-index: 1; }

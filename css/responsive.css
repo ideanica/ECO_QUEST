@@ -159,7 +159,10 @@
   .cover-actions .btn,
   .cover-actions .btn--lg { width: auto; min-height: 44px; padding: 8px 9px; font-size: clamp(0.66rem, 2.7vw, 0.86rem); gap: 5px; }
   .cover-actions .btn-icon { width: 14px; height: 14px; }
-  .cover-stats { margin-top: 18px; }
+  .cover-stats { gap: 4px; margin-top: 18px; }
+  .cover-hello,
+  .cover-stat { padding: 4px 7px; font-size: clamp(0.56rem, 2.4vw, 0.68rem); gap: 3px; }
+  .cover-stats .inline-icon { width: 12px; height: 12px; }
   .cover-art { min-height: 280px; }
   .cover-char--guardian { width: 52%; right: 2%; bottom: -18px; }
   .cover-char--mascot { width: 34%; right: 46%; bottom: -12px; }
@@ -314,6 +317,10 @@
   .cover-actions .btn,
   .cover-actions .btn--lg { padding: 7px 6px; font-size: 0.68rem; gap: 0; }
   .cover-actions .btn-icon { display: none; }
+  .cover-stats { align-items: stretch; }
+  .cover-hello,
+  .cover-stat { flex: 1 1 0; justify-content: center; padding: 4px 5px; font-size: 0.55rem; line-height: 1.2; text-align: center; white-space: normal; }
+  .cover-stats .inline-icon { display: none; }
   .badge-grid { grid-template-columns: 1fr; }
   .hero-stats { grid-template-columns: 1fr 1fr; }
   .quiz-option-letter { width: 30px; height: 30px; font-size: 0.88rem; }
