@@ -156,7 +156,7 @@ assert(g.status === 'playing' && g.timer.paused.length === 0 && g.timer.running 
 assert((await ev(`location.hash`)) === '#/game' && g.sessionLive, 'cancel HUD exit keeps session');
 
 // navigation guard via nav link
-await click('a[data-nav="map"]'); await wait(180);
+await click('a[data-nav="learn"]'); await wait(180);
 g = await gs();
 assert((await modalTop()) === 'confirm-modal' && (await ev(`location.hash`)) === '#/game' && g.status === 'paused' && g.timer.paused.includes('exit-confirm'), 'nav link guard opens confirm, stays in game', { top: await modalTop(), hash: await ev(`location.hash`), g });
 await click('#confirm-cancel'); await wait(180);

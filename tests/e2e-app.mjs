@@ -33,7 +33,11 @@ const allRoutes = ['home', 'guide', 'learn', 'map', 'game', 'reward', 'leaderboa
 for (const r of routes) {
   await boot('#/' + r);
   assert((await active()) === 'screen-' + r, 'direct #/' + r + ' opens screen-' + r);
-  assert((await ev(`document.querySelector('[data-nav="${r}"]').classList.contains('is-active') && document.querySelector('[data-nav="${r}"]').getAttribute('aria-current') === 'page'`)), '#' + r + ': nav link active + aria-current');
+  if (r === 'map' || r === 'quiz') {
+    assert(await ev(`document.querySelectorAll('.nav-link.is-active').length === 0`), '#' + r + ': no nav link active');
+  } else {
+    assert((await ev(`document.querySelector('[data-nav="${r}"]').classList.contains('is-active') && document.querySelector('[data-nav="${r}"]').getAttribute('aria-current') === 'page'`)), '#' + r + ': nav link active + aria-current');
+  }
   assert((await ev(`document.querySelectorAll('.screen.is-active').length`)) === 1 && (await ev(`document.querySelectorAll('.screen:not([hidden])').length`)) === 1, '#' + r + ': exactly one visible screen');
 }
 // register all routes list
@@ -64,8 +68,8 @@ assert(vis.open && vis.exp === 'true' && vis.label === 'Tutup menu navigasi' && 
 await click('#nav-toggle'); await sleep(100);
 assert(await ev(`!document.getElementById('primary-nav').classList.contains('is-open') && document.getElementById('nav-toggle').getAttribute('aria-expanded') === 'false'`), 'mobile: toggle closes menu');
 await click('#nav-toggle'); await sleep(100);
-await click('#primary-nav a[data-nav="quiz"]'); await sleep(220);
-assert((await active()) === 'screen-quiz' && await ev(`!document.getElementById('primary-nav').classList.contains('is-open') && window.scrollY >= 0`), 'mobile: clicking link navigates and closes menu');
+await click('#primary-nav a[data-nav="guide"]'); await sleep(220);
+assert((await active()) === 'screen-guide' && await ev(`!document.getElementById('primary-nav').classList.contains('is-open') && window.scrollY >= 0`), 'mobile: clicking link navigates and closes menu');
 await h.setViewport(1400, 1000);
 
 console.log('\n== R2. Corrupted / malicious localStorage resilience ==');

@@ -171,7 +171,8 @@ assert(rs.progress.quiz.attempts === 3 && rs.progress.quiz.bestScore === 100 && 
 assert((await ev(`EQ.Storage.getTotalPoints()`)) === 1000, 'gameplay total unchanged after 3 attempts');
 
 console.log('\n== Q5. Back to intro, quit-confirm flow, persistence ==');
-await click('a[data-nav="quiz"]'); await sleep(300);
+await click('a[data-nav="reward"]'); await sleep(220);
+await ev(`EQ.Navigation.go('quiz')`); await sleep(300);
 assert(await ev(`document.querySelector('.quiz-intro') !== null`), 'revisiting quiz renders intro (not stale result)');
 assert(await ev(`EQ.Quiz.isRunning()`) === false, 'no quiz session active on intro');
 introTxt = await ev(`document.getElementById('quiz-content').textContent`);
