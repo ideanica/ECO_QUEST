@@ -155,8 +155,10 @@
   .cover-title-main { font-size: clamp(2.6rem, 15vw, 3.5rem); }
   .cover-title-sub { font-size: 1.02rem; padding: 4px 15px 5px; }
   .cover-lead { font-size: 1rem; margin-top: 16px; }
-  .cover-actions { flex-direction: column; gap: 12px; margin-top: 20px; }
-  .cover-actions .btn { width: 100%; }
+  .cover-actions { gap: 6px; margin-top: 20px; }
+  .cover-actions .btn,
+  .cover-actions .btn--lg { width: auto; min-height: 44px; padding: 8px 9px; font-size: clamp(0.66rem, 2.7vw, 0.86rem); gap: 5px; }
+  .cover-actions .btn-icon { width: 14px; height: 14px; }
   .cover-stats { margin-top: 18px; }
   .cover-art { min-height: 280px; }
   .cover-char--guardian { width: 52%; right: 2%; bottom: -18px; }
@@ -308,6 +310,10 @@
   .profile-chip { max-width: 74px; padding-right: 6px; }
   .profile-chip-name { display: none; }
   .cover-art { min-height: 240px; }
+  .cover-actions { gap: 4px; }
+  .cover-actions .btn,
+  .cover-actions .btn--lg { padding: 7px 6px; font-size: 0.68rem; gap: 0; }
+  .cover-actions .btn-icon { display: none; }
   .badge-grid { grid-template-columns: 1fr; }
   .hero-stats { grid-template-columns: 1fr 1fr; }
   .quiz-option-letter { width: 30px; height: 30px; font-size: 0.88rem; }

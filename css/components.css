@@ -76,7 +76,18 @@
   font-weight: 500;
 }
 .cover-lead strong { color: var(--green-800); }
-.cover-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+.cover-actions { display: flex; flex-wrap: nowrap; gap: 8px; margin-top: 26px; }
+.cover-actions .btn,
+.cover-actions .btn--lg {
+  flex: 0 1 auto;
+  min-width: 0;
+  min-height: 50px;
+  padding: 11px 16px;
+  font-size: 0.96rem;
+  gap: 7px;
+  white-space: nowrap;
+}
+.cover-actions .btn-icon { width: 18px; height: 18px; }
 
 .cover-stats {
   display: flex;
