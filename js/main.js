@@ -36,7 +36,6 @@
     els.coverStartBtn = $('cover-start-btn');
     els.coverStartLabel = $('cover-start-label');
     els.coverMapBtn = $('cover-map-btn');
-    els.coverLearnBtn = $('cover-learn-btn');
     els.guideCta = $('guide-cta');
     els.guideCtaLabel = $('guide-cta-label');
     els.guideLearnBtn = $('guide-learn-btn');
@@ -818,7 +817,6 @@
       }
     });
     els.coverMapBtn.addEventListener('click', function () { Nav.go('map'); });
-    els.coverLearnBtn.addEventListener('click', function () { Nav.go('learn'); });
 
     // Petunjuk
     els.guideCta.addEventListener('click', function () {

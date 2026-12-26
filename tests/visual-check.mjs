@@ -14,7 +14,7 @@ await ev(`(function(){var S=EQ.Storage; S.setNickname('Mira_01'); S.recordLevelR
 await boot('#/home');
 
 const widths = [360, 390, 768, 1024, 1400];
-const routes = ['home', 'guide', 'learn', 'map', 'reward', 'leaderboard', 'quiz', 'profile'];
+const routes = ['home', 'guide', 'about', 'learn', 'map', 'reward', 'leaderboard', 'quiz', 'profile'];
 const problems = [];
 async function checkOverflow(label) {
   const res = await ev(`(function(){

@@ -28,8 +28,8 @@ await boot('#/bogus');
 assert((await active()) === 'screen-home' && (await ev(`location.hash`)) === '#/home', 'unknown hash falls back home');
 await boot('');
 assert((await active()) === 'screen-home' && (await ev(`location.hash`)) === '#/home', 'empty hash becomes #/home');
-const routes = ['home', 'guide', 'learn', 'map', 'reward', 'leaderboard', 'quiz', 'profile'];
-const allRoutes = ['home', 'guide', 'learn', 'map', 'game', 'reward', 'leaderboard', 'quiz', 'profile'];
+const routes = ['home', 'guide', 'about', 'learn', 'map', 'reward', 'leaderboard', 'quiz', 'profile'];
+const allRoutes = ['home', 'guide', 'about', 'learn', 'map', 'game', 'reward', 'leaderboard', 'quiz', 'profile'];
 for (const r of routes) {
   await boot('#/' + r);
   assert((await active()) === 'screen-' + r, 'direct #/' + r + ' opens screen-' + r);
@@ -41,7 +41,7 @@ for (const r of routes) {
   assert((await ev(`document.querySelectorAll('.screen.is-active').length`)) === 1 && (await ev(`document.querySelectorAll('.screen:not([hidden])').length`)) === 1, '#' + r + ': exactly one visible screen');
 }
 // register all routes list
-assert(JSON.stringify(await ev(`EQ.Navigation.ROUTES`)) === JSON.stringify(allRoutes), 'Navigation.ROUTES lists 9 routes incl. game');
+assert(JSON.stringify(await ev(`EQ.Navigation.ROUTES`)) === JSON.stringify(allRoutes), 'Navigation.ROUTES lists 10 routes incl. game and about');
 // Nav.go invalid → home; Nav.go game inactive → map
 await ev(`EQ.Navigation.go('doesnotexist')`); await sleep(150);
 assert((await active()) === 'screen-home', 'Nav.go(unknown) routes to home');

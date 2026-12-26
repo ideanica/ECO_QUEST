@@ -7,7 +7,7 @@
 (function (EQ) {
   'use strict';
 
-  var ROUTES = ['home', 'guide', 'learn', 'map', 'game', 'reward', 'leaderboard', 'quiz', 'profile'];
+  var ROUTES = ['home', 'guide', 'about', 'learn', 'map', 'game', 'reward', 'leaderboard', 'quiz', 'profile'];
   var hooks = {};
   var current = null;
   var initialized = false;

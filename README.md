@@ -29,8 +29,9 @@ Klik dua kali `index.html` (atau buka `file:///.../ECO-QUEST/index.html`). Selur
 
 | Bagian | Isi |
 | --- | --- |
-| **Sampul (Home)** | Judul, ilustrasi Mira & Rubi, CTA utama (Mulai Misi / Isi Nickname), statistik singkat pemain, tiga kartu keunggulan, akses cepat ke Petunjuk, Materi, dan Kuis. |
-| **Petunjuk** | Langkah bermain, penjelasan skor & bintang, aturan timer, daftar badge, dan CTA kontekstual (mulai / lanjut misi / ulangi level). |
+| **Sampul (Home)** | Judul, ilustrasi Mira & Rubi, CTA utama (Mulai Misi / Isi Nickname), statistik singkat pemain, menu utama (Beranda, Tujuan, Materi, Uji Pemahaman/Uji Kompetensi, Pengembangan), dan empat kartu keunggulan. |
+| **Tujuan (Petunjuk)** | Tujuan pembelajaran, langkah bermain, penjelasan skor & bintang, aturan timer, daftar badge, dan CTA kontekstual (mulai / lanjut misi / ulangi level). |
+| **Pengembangan** | Tentang media, cara pengembangan (HTML/CSS/JS vanilla, SVG lokal, Web Audio, localStorage), fitur yang dikembangkan, dan rencana pengembangan lanjutan. |
 | **Materi** | 5 bab: Jenis-Jenis Sampah, Prinsip 3R, Pencemaran Air, Penghijauan, serta Hemat Energi & Air. Navigasi tab per bab, penanda "sudah dibaca" yang tersimpan, dan CTA "Mainkan Level Terkait". |
 | **Peta Misi** | 5 level berurutan (terkunci/terbuka/selesai), bintang dan skor terbaik, tombol Mulai/Ulangi, serta ringkasan progres & status hadiah akhir. |
 | **Permainan** | 5 level dengan 3 mode tantangan: **pilang sampah** (tap objek lalu tap tempat sampah, atau seret & lepas ke tempat sampah yang sama-sama bisa diklik), **pilihan gambar/objek** (spot), dan **pilihan keputusan** (choice). HUD berisi Waktu, Poin, Tahap langkah, progress bar, tombol Jeda, dan tombol Keluar. |
@@ -45,7 +46,7 @@ Klik dua kali `index.html` (atau buka `file:///.../ECO-QUEST/index.html`). Selur
 
 ### Alur & Navigasi
 
-- Routing hash: `#/home`, `#/guide`, `#/learn`, `#/map`, `#/game`, `#/reward`, `#/quiz`, `#/leaderboard`, `#/profile`.
+- Routing hash: `#/home`, `#/guide`, `#/about`, `#/learn`, `#/map`, `#/game`, `#/reward`, `#/quiz`, `#/leaderboard`, `#/profile`.
 - Mendukung tombol Back/Forward browser, tautan langsung (deep link), dan normalisasi hash kosong/tidak dikenal ke `#/home` (serta `#/game` tanpa sesi aktif dialihkan ke `#/map`).
 - **Penjaga keluar**: saat level sedang berjalan, berpindah halaman lewat navigasi, tombol Keluar HUD, tombol Jeda → Keluar, atau Escape selalu memunculkan konfirmasi. Timer berhenti saat konfirmasi/jeda dan tidak berjalan di balik modal.
 

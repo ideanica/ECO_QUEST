@@ -30,7 +30,7 @@
 
       <nav class="primary-nav" id="primary-nav" aria-label="Navigasi utama">
         <a href="#/home" data-nav="home" class="nav-link"><img src="assets/icons/home.svg" alt="" class="nav-icon">Beranda</a>
-        <a href="#/guide" data-nav="guide" class="nav-link"><img src="assets/icons/guide.svg" alt="" class="nav-icon">Petunjuk</a>
+        <a href="#/guide" data-nav="guide" class="nav-link"><img src="assets/icons/guide.svg" alt="" class="nav-icon">Tujuan</a>
         <a href="#/learn" data-nav="learn" class="nav-link"><img src="assets/icons/learn.svg" alt="" class="nav-icon">Materi</a>
         <a href="#/reward" data-nav="reward" class="nav-link"><img src="assets/icons/reward.svg" alt="" class="nav-icon">Reward</a>
         <a href="#/leaderboard" data-nav="leaderboard" class="nav-link"><img src="assets/icons/leaderboard.svg" alt="" class="nav-icon">Peringkat</a>
@@ -74,6 +74,7 @@
             <p class="cover-lead">
               Jadilah Eco Guardian! Pilah sampah, jaga sungai, tanam pohon, dan hemat energi bersama
               <strong>Mira</strong> dan rubah pemandu <strong>Rubi</strong> di lima misi seru Green Valley.
+              Mulai dari <strong>Tujuan</strong>, baca <strong>Materi</strong>, lalu uji kemampuanmu.
             </p>
             <div class="cover-actions">
               <button type="button" class="btn btn--primary btn--lg" id="cover-start-btn">
@@ -84,11 +85,24 @@
                 <img src="assets/icons/map.svg" alt="" class="btn-icon">
                 Lihat Peta Level
               </button>
-              <button type="button" class="btn btn--soft btn--lg" id="cover-learn-btn">
-                <img src="assets/icons/learn.svg" alt="" class="btn-icon">
-                Baca Materi
-              </button>
             </div>
+            <nav class="cover-menu" aria-label="Menu pembelajaran">
+              <a href="#/home" data-nav="home" class="cover-menu-link">
+                <img src="assets/icons/home.svg" alt="" class="cover-menu-icon">Beranda
+              </a>
+              <a href="#/guide" data-nav="guide" class="cover-menu-link">
+                <img src="assets/icons/guide.svg" alt="" class="cover-menu-icon">Tujuan
+              </a>
+              <a href="#/learn" data-nav="learn" class="cover-menu-link">
+                <img src="assets/icons/learn.svg" alt="" class="cover-menu-icon">Materi
+              </a>
+              <a href="#/quiz" data-nav="quiz" class="cover-menu-link" aria-label="Uji Pemahaman atau Uji Kompetensi">
+                <img src="assets/icons/quiz.svg" alt="" class="cover-menu-icon">Uji Pemahaman
+              </a>
+              <a href="#/about" data-nav="about" class="cover-menu-link">
+                <img src="assets/icons/info.svg" alt="" class="cover-menu-icon">Pengembangan
+              </a>
+            </nav>
             <div class="cover-stats" id="cover-stats" aria-live="polite"></div>
           </div>
 
@@ -121,8 +135,8 @@
         </div>
         <div class="highlight-card">
           <span class="highlight-icon highlight-icon--coral"><img src="assets/icons/quiz.svg" alt=""></span>
-          <h2>Kuis Evaluasi</h2>
-          <p>12 soal pilihan ganda acak dengan nilai, kategori pemahaman, dan pembahasan.</p>
+          <h2>Uji Pemahaman</h2>
+          <p>12 soal pilihan ganda acak sebagai uji kompetensi, lengkap dengan nilai dan pembahasan.</p>
         </div>
       </div>
     </section>
@@ -131,10 +145,37 @@
     <section id="screen-guide" class="screen" aria-labelledby="guide-title" hidden>
       <div class="container screen-container">
         <header class="page-head">
-          <span class="eyebrow"><img src="assets/icons/guide.svg" alt="" class="inline-icon">Petunjuk Bermain</span>
-          <h1 class="section-title" id="guide-title">Cara Menjadi Eco Guardian</h1>
-          <p class="section-lead">Ikuti empat langkah mudah ini. Kamu tidak perlu memasang aplikasi apa pun—semua berjalan langsung di browser.</p>
+          <span class="eyebrow"><img src="assets/icons/guide.svg" alt="" class="inline-icon">Tujuan &amp; Petunjuk Bermain</span>
+          <h1 class="section-title" id="guide-title">Tujuan Pembelajaran &amp; Cara Bermain</h1>
+          <p class="section-lead">Baca tujuan pembelajaran di bawah ini, lalu ikuti empat langkah mudah untuk menjadi Eco Guardian. Semua berjalan langsung di browser.</p>
         </header>
+
+        <section class="panel guide-objectives" aria-labelledby="guide-objectives-title">
+          <h2 class="subsection-title" id="guide-objectives-title">Tujuan Pembelajaran</h2>
+          <p class="guide-objectives-lead">Setelah membaca materi dan menyelesaikan misi, kamu diharapkan mampu:</p>
+          <ol class="guide-objective-list">
+            <li>
+              <img src="assets/icons/trash.svg" alt="" class="guide-objective-icon">
+              <span><strong>Mengidentifikasi jenis sampah</strong> — membedakan sampah organik, anorganik, dan B3.</span>
+            </li>
+            <li>
+              <img src="assets/icons/recycle.svg" alt="" class="guide-objective-icon">
+              <span><strong>Memahami prinsip 3R</strong> — Reduce, Reuse, dan Recycle dalam kehidupan sehari-hari.</span>
+            </li>
+            <li>
+              <img src="assets/icons/water.svg" alt="" class="guide-objective-icon">
+              <span><strong>Menjelaskan dampak pencemaran air</strong> — penyebab, akibat, dan cara mencegahnya.</span>
+            </li>
+            <li>
+              <img src="assets/icons/leaf.svg" alt="" class="guide-objective-icon">
+              <span><strong>Menjelaskan manfaat penghijauan</strong> — manfaat pohon dan cara merawat tanaman.</span>
+            </li>
+            <li>
+              <img src="assets/icons/energy.svg" alt="" class="guide-objective-icon">
+              <span><strong>Mengidentifikasi perilaku hemat energi dan air</strong> — kebiasaan kecil yang mengurangi pemborosan.</span>
+            </li>
+          </ol>
+        </section>
 
         <div class="guide-grid">
           <ol class="guide-steps">
@@ -240,6 +281,65 @@
             </button>
           </div>
         </section>
+      </div>
+    </section>
+
+    <!-- ================= PENGEMBANGAN ================= -->
+    <section id="screen-about" class="screen" aria-labelledby="about-title" hidden>
+      <div class="container screen-container">
+        <header class="page-head">
+          <span class="eyebrow"><img src="assets/icons/info.svg" alt="" class="inline-icon">Pengembangan Media</span>
+          <h1 class="section-title" id="about-title">Tentang &amp; Pengembangan ECO QUEST</h1>
+          <p class="section-lead">ECO QUEST: Save Our Planet adalah media pembelajaran interaktif lingkungan untuk pelajar SMP–SMA. Semua fitur berjalan di browser tanpa server dan tanpa akun.</p>
+        </header>
+
+        <div class="about-grid">
+          <section class="panel about-card">
+            <h2 class="subsection-title">Tujuan Media</h2>
+            <p>Media ini membantu pelajar memahami pengelolaan sampah, pencemaran air, penghijauan, serta penghematan energi dan air melalui materi singkat, lima misi interaktif, dan uji pemahaman.</p>
+          </section>
+          <section class="panel about-card">
+            <h2 class="subsection-title">Cara Pengembangan</h2>
+            <ul class="about-list">
+              <li>Dibangun dengan HTML5, CSS3, dan JavaScript vanilla tanpa framework besar.</li>
+              <li>Ilustrasi karakter, objek, dan latar berupa SVG lokal.</li>
+              <li>Musik dan efek suara dibuat dengan Web Audio API.</li>
+              <li>Progres, badge, dan peringkat disimpan di localStorage browser.</li>
+            </ul>
+          </section>
+          <section class="panel about-card">
+            <h2 class="subsection-title">Fitur yang Dikembangkan</h2>
+            <ul class="about-list">
+              <li>5 materi singkat dengan penanda sudah dibaca.</li>
+              <li>5 level misi berurutan dengan Eco Points, bintang, dan badge.</li>
+              <li>Uji Pemahaman (uji kompetensi) 12 soal dengan pembahasan.</li>
+              <li>Papan peringkat lokal dan halaman profil dengan pengaturan suara.</li>
+            </ul>
+          </section>
+          <section class="panel about-card">
+            <h2 class="subsection-title">Rencana Pengembangan Lanjutan</h2>
+            <ul class="about-list">
+              <li>Peringkat lintas perangkat melalui backend seperti Firebase atau Supabase.</li>
+              <li>Penambahan bank soal dan materi baru.</li>
+              <li>Mode kelas untuk guru dan dukungan bahasa lain.</li>
+            </ul>
+          </section>
+        </div>
+
+        <div class="about-cta">
+          <a href="#/guide" class="btn btn--secondary">
+            <img src="assets/icons/guide.svg" alt="" class="btn-icon">Lihat Tujuan
+          </a>
+          <a href="#/learn" class="btn btn--secondary">
+            <img src="assets/icons/learn.svg" alt="" class="btn-icon">Baca Materi
+          </a>
+          <a href="#/quiz" class="btn btn--secondary">
+            <img src="assets/icons/quiz.svg" alt="" class="btn-icon">Uji Pemahaman
+          </a>
+          <a href="#/map" class="btn btn--primary">
+            <img src="assets/icons/play.svg" alt="" class="btn-icon">Mulai Petualangan
+          </a>
+        </div>
       </div>
     </section>
 
