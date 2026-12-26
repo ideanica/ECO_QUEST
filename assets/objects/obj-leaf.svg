@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<ellipse cx="80" cy="150" rx="38" ry="6" fill="#26352B" opacity="0.14"/>
+<defs><linearGradient id="drleaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E8A347"/><stop offset="1" stop-color="#C46B2A"/></linearGradient></defs>
+<path d="M80 16c34 6 54 34 48 70-4 24-24 44-48 54-24-10-44-30-48-54-6-36 14-64 48-70Z" fill="url(#drleaf)" stroke="#26352B" stroke-width="5"/>
+<path d="M80 30v104M80 52 56 72M80 52l24 20M80 78 52 98M80 78l28 20M80 104 60 120M80 104l20 16" stroke="#8B4A1B" stroke-width="3.6"/>
+<path d="M80 126c2 8 0 14-6 20" stroke="#26352B" stroke-width="4.5"/>
+</svg>

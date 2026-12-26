@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300" fill="none" stroke-linecap="round" stroke-linejoin="round">
+
+<defs>
+  <linearGradient id="fxOrange" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7A64A"/><stop offset="1" stop-color="#E8802F"/></linearGradient>
+  <linearGradient id="fxCream" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF8E8"/><stop offset="1" stop-color="#F7E3BC"/></linearGradient>
+  <linearGradient id="fxBand" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#63B95D"/><stop offset="1" stop-color="#3E9652"/></linearGradient>
+</defs>
+
+<ellipse cx="150" cy="278" rx="92" ry="14" fill="#26352B" opacity="0.14"/>
+<!-- tail -->
+<path d="M66 250c-26-22-36-64-14-92 18-22 44-14 48 12 4 22-6 42-18 58 20-8 42-6 60 4 12 8 8 24-8 24H78c-4 0-8-2-12-6Z" fill="url(#fxOrange)" stroke="#26352B" stroke-width="6"/>
+<path d="M82 230c14 2 28 6 40 14-18 8-40 6-54-4 4-6 8-10 14-10Z" fill="url(#fxCream)" stroke="#26352B" stroke-width="4.5"/>
+<!-- body -->
+<path d="M100 190c10-18 90-18 100 0 14 18 18 48 8 68-8 14-26 18-58 18s-50-4-58-18c-10-20-6-50 8-68Z" fill="url(#fxOrange)" stroke="#26352B" stroke-width="6"/>
+<path d="M122 198c8-10 48-10 56 0 10 18 12 38 4 52-8 12-24 16-32 16s-24-4-32-16c-8-14-6-34 4-52Z" fill="url(#fxCream)" stroke="#26352B" stroke-width="4.5"/>
+<!-- bandana -->
+<path d="M96 180c36 18 72 18 108 0l-6 26c-32 12-64 12-96 0l-6-26Z" fill="url(#fxBand)" stroke="#26352B" stroke-width="5.5"/>
+<path d="M150 202c4 12 10 20 22 24-2-12-8-20-18-26" fill="#4FA95A" stroke="#26352B" stroke-width="4.5"/>
+<circle cx="150" cy="206" r="6" fill="#DDF3D8" stroke="#26352B" stroke-width="3.5"/>
+<!-- ears -->
+<path d="M72 100 56 22c28 4 52 20 66 42" fill="url(#fxOrange)" stroke="#26352B" stroke-width="6"/>
+<path d="M74 86 66 42c16 6 28 16 36 30" fill="#FFD9C4"/>
+<path d="M228 100 244 22c-28 4-52 20-66 42" fill="url(#fxOrange)" stroke="#26352B" stroke-width="6"/>
+<path d="M226 86 234 42c-16 6-28 16-36 30" fill="#FFD9C4"/>
+<!-- head -->
+<path d="M74 118c0-34 30-58 76-58s76 24 76 58c0 26-14 48-38 58-12 6-24 8-38 8s-26-2-38-8c-24-10-38-32-38-58Z" fill="url(#fxOrange)" stroke="#26352B" stroke-width="6"/>
+<path d="M86 132c18-12 40-16 64-12 24-4 46 0 64 12-12 30-34 44-64 44s-52-14-64-44Z" fill="url(#fxCream)"/>
+<path d="M86 132c18-12 40-16 64-12 24-4 46 0 64 12" stroke="#26352B" stroke-width="4" opacity="0.35"/>
+<!-- face -->
+
+<path d="M100 128c8-11 24-11 32 0M168 128c8-11 24-11 32 0" stroke="#26352B" stroke-width="6"/>
+<path d="M150 144c6 0 10 3 10 7 0 3-4 5-10 5s-10-2-10-5c0-4 4-7 10-7Z" fill="#26352B"/>
+<path d="M126 154c10 22 38 22 48 0Z" fill="#8B3A2E" stroke="#26352B" stroke-width="5"/>
+<path d="M140 170c8 6 14 6 22 0" fill="#F28B82"/>
+<ellipse cx="94" cy="144" rx="11" ry="6.5" fill="#F9A78F" opacity="0.6"/><ellipse cx="206" cy="144" rx="11" ry="6.5" fill="#F9A78F" opacity="0.6"/>
+<!-- front paws -->
+
+<path d="M204 210c18-10 30-28 34-48" fill="none" stroke="#26352B" stroke-width="30" opacity="0"/>
+<path d="M196 200c14-10 26-28 30-46 4-14 26-10 24 6-4 24-18 44-38 56-12 6-24-6-16-16Z" fill="url(#fxOrange)" stroke="#26352B" stroke-width="5"/>
+<path d="M238 164c-6 0-10 4-10 10" stroke="#FFF8E8" stroke-width="5"/>
+<path d="M108 250c8 4 18 6 28 6M192 250c-8 4-18 6-28 6" stroke="#26352B" stroke-width="4.5" opacity="0.5"/>
+
+</svg>

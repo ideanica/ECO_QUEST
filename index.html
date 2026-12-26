@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ECO QUEST: Save Our Planet – game edukasi lingkungan interaktif tentang pemilahan sampah, air bersih, penghijauan, dan hemat energi.">
+  <meta name="theme-color" content="#246B45">
+  <title>ECO QUEST: Save Our Planet – Game Edukasi Lingkungan</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/leaf.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/game.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Lewati ke konten utama</a>
+
+  <!-- ================= HEADER / NAVIGASI ================= -->
+  <header class="site-header" id="site-header">
+    <div class="container site-header-inner">
+      <a class="brand" href="#/home" aria-label="ECO QUEST – kembali ke beranda">
+        <span class="brand-mark" aria-hidden="true">
+          <img src="assets/icons/leaf.svg" alt="" class="brand-leaf">
+        </span>
+        <span class="brand-text">
+          <strong>ECO QUEST</strong>
+          <small>Save Our Planet</small>
+        </span>
+      </a>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Navigasi utama">
+        <a href="#/home" data-nav="home" class="nav-link"><img src="assets/icons/home.svg" alt="" class="nav-icon">Beranda</a>
+        <a href="#/guide" data-nav="guide" class="nav-link"><img src="assets/icons/guide.svg" alt="" class="nav-icon">Petunjuk</a>
+        <a href="#/learn" data-nav="learn" class="nav-link"><img src="assets/icons/learn.svg" alt="" class="nav-icon">Materi</a>
+        <a href="#/map" data-nav="map" class="nav-link"><img src="assets/icons/map.svg" alt="" class="nav-icon">Bermain</a>
+        <a href="#/reward" data-nav="reward" class="nav-link"><img src="assets/icons/reward.svg" alt="" class="nav-icon">Reward</a>
+        <a href="#/leaderboard" data-nav="leaderboard" class="nav-link"><img src="assets/icons/leaderboard.svg" alt="" class="nav-icon">Peringkat</a>
+        <a href="#/quiz" data-nav="quiz" class="nav-link"><img src="assets/icons/quiz.svg" alt="" class="nav-icon">Kuis</a>
+      </nav>
+
+      <div class="header-tools">
+        <button type="button" class="icon-btn" data-action="toggle-music" aria-pressed="true" aria-label="Matikan musik" title="Musik">
+          <img src="assets/icons/music-on.svg" alt="" data-music-icon>
+        </button>
+        <button type="button" class="icon-btn" data-action="toggle-sfx" aria-pressed="true" aria-label="Matikan efek suara" title="Efek suara">
+          <img src="assets/icons/sound-on.svg" alt="" data-sfx-icon>
+        </button>
+        <a href="#/profile" class="profile-chip" data-nav="profile" aria-label="Profil dan pengaturan">
+          <img src="assets/icons/profile.svg" alt="" class="profile-chip-icon">
+          <span class="profile-chip-name" id="header-player-name">Tamu</span>
+        </a>
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Buka menu navigasi">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+
+    <!-- ================= BERANDA / COVER ================= -->
+    <section id="screen-home" class="screen" aria-labelledby="cover-title">
+      <div class="cover">
+        <img src="assets/backgrounds/bg-cover.svg" alt="" class="cover-bg">
+        <div class="cover-shade" aria-hidden="true"></div>
+        <div class="container cover-inner">
+          <div class="cover-copy">
+            <span class="eyebrow cover-eyebrow">
+              <img src="assets/icons/leaf.svg" alt="" class="inline-icon">
+              Petualangan Edukasi Lingkungan
+            </span>
+            <h1 class="cover-title" id="cover-title">
+              <span class="cover-title-main">ECO QUEST</span>
+              <span class="cover-title-sub">Save Our Planet</span>
+            </h1>
+            <p class="cover-lead">
+              Jadilah Eco Guardian! Pilah sampah, jaga sungai, tanam pohon, dan hemat energi bersama
+              <strong>Mira</strong> dan rubah pemandu <strong>Rubi</strong> di lima misi seru Green Valley.
+            </p>
+            <div class="cover-actions">
+              <button type="button" class="btn btn--primary btn--lg" id="cover-start-btn">
+                <img src="assets/icons/play.svg" alt="" class="btn-icon">
+                <span id="cover-start-label">Mulai Petualangan</span>
+              </button>
+              <button type="button" class="btn btn--light btn--lg" id="cover-map-btn">
+                <img src="assets/icons/map.svg" alt="" class="btn-icon">
+                Lihat Peta Level
+              </button>
+              <button type="button" class="btn btn--soft btn--lg" id="cover-learn-btn">
+                <img src="assets/icons/learn.svg" alt="" class="btn-icon">
+                Baca Materi
+              </button>
+            </div>
+            <div class="cover-stats" id="cover-stats" aria-live="polite"></div>
+          </div>
+
+          <div class="cover-art" aria-hidden="true">
+            <img src="assets/characters/guardian-happy.svg" alt="" class="cover-char cover-char--guardian">
+            <img src="assets/characters/mascot-happy.svg" alt="" class="cover-char cover-char--mascot">
+            <div class="cover-bubble">
+              <strong>Halo, teman!</strong>
+              <span>Siap menyelamatkan bumi hari ini?</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container cover-highlights">
+        <div class="highlight-card">
+          <span class="highlight-icon highlight-icon--green"><img src="assets/icons/learn.svg" alt=""></span>
+          <h2>5 Materi Singkat</h2>
+          <p>Jenis sampah, prinsip 3R, pencemaran air, penghijauan, dan hemat energi &amp; air.</p>
+        </div>
+        <div class="highlight-card">
+          <span class="highlight-icon highlight-icon--sky"><img src="assets/icons/recycle.svg" alt=""></span>
+          <h2>5 Level Misi</h2>
+          <p>Trash Hero, River Guardian, Green Forest, Energy Saver, dan Eco Master.</p>
+        </div>
+        <div class="highlight-card">
+          <span class="highlight-icon highlight-icon--gold"><img src="assets/icons/medal.svg" alt=""></span>
+          <h2>5 Badge &amp; Bintang</h2>
+          <p>Kumpulkan hingga 3 bintang di tiap level dan raih badge kebanggaanmu.</p>
+        </div>
+        <div class="highlight-card">
+          <span class="highlight-icon highlight-icon--coral"><img src="assets/icons/quiz.svg" alt=""></span>
+          <h2>Kuis Evaluasi</h2>
+          <p>12 soal pilihan ganda acak dengan nilai, kategori pemahaman, dan pembahasan.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PETUNJUK ================= -->
+    <section id="screen-guide" class="screen" aria-labelledby="guide-title" hidden>
+      <div class="container screen-container">
+        <header class="page-head">
+          <span class="eyebrow"><img src="assets/icons/guide.svg" alt="" class="inline-icon">Petunjuk Bermain</span>
+          <h1 class="section-title" id="guide-title">Cara Menjadi Eco Guardian</h1>
+          <p class="section-lead">Ikuti empat langkah mudah ini. Kamu tidak perlu memasang aplikasi apa pun—semua berjalan langsung di browser.</p>
+        </header>
+
+        <div class="guide-grid">
+          <ol class="guide-steps">
+            <li class="guide-step panel">
+              <span class="guide-step-num">1</span>
+              <div>
+                <h2>Isi nickname</h2>
+                <p>Nickname (2–20 karakter) dipakai untuk menyimpan progres dan menampilkan namamu di papan peringkat lokal. Data hanya tersimpan di browser ini.</p>
+              </div>
+            </li>
+            <li class="guide-step panel">
+              <span class="guide-step-num">2</span>
+              <div>
+                <h2>Pelajari 5 materi</h2>
+                <p>Baca materi singkat agar paham jenis sampah, prinsip 3R, pencemaran air, penghijauan, serta cara hemat energi dan air. Materi bisa dibaca kapan saja.</p>
+              </div>
+            </li>
+            <li class="guide-step panel">
+              <span class="guide-step-num">3</span>
+              <div>
+                <h2>Selesaikan 5 level berurutan</h2>
+                <p>Setiap level punya 12 tantangan dan waktu terbatas. Level berikutnya terbuka setelah level sebelumnya selesai. Kamu bisa mengulang level untuk memperbaiki skor terbaik.</p>
+              </div>
+            </li>
+            <li class="guide-step panel">
+              <span class="guide-step-num">4</span>
+              <div>
+                <h2>Kerjakan kuis evaluasi</h2>
+                <p>Setelah bermain, uji pemahamanmu lewat 12 soal pilihan ganda. Nilai kuis (0–100) disimpan terpisah dari Eco Points permainan.</p>
+              </div>
+            </li>
+          </ol>
+
+          <aside class="guide-side">
+            <section class="panel guide-controls">
+              <h2 class="subsection-title">Cara Menjawab</h2>
+              <div class="guide-control-row">
+                <img src="assets/icons/tap.svg" alt="" class="guide-control-icon">
+                <div>
+                  <strong>Pilah Sampah</strong>
+                  <p>Seret objek ke tempat sampah yang benar, atau <em>ketuk objek lalu ketuk tempat sampah</em>—cara ketuk lebih ramah untuk layar sentuh dan papan ketik.</p>
+                </div>
+              </div>
+              <div class="guide-control-row">
+                <img src="assets/icons/check-circle.svg" alt="" class="guide-control-icon">
+                <div>
+                  <strong>Pilih Jawaban</strong>
+                  <p>Ketuk salah satu kartu pilihan yang paling tepat.</p>
+                </div>
+              </div>
+              <div class="guide-control-row">
+                <img src="assets/icons/leaf.svg" alt="" class="guide-control-icon">
+                <div>
+                  <strong>Pilih Lokasi Tanam</strong>
+                  <p>Ketuk lokasi terbaik pada papan hutan untuk menanam bibit.</p>
+                </div>
+              </div>
+              <div class="guide-control-row">
+                <img src="assets/icons/clock.svg" alt="" class="guide-control-icon">
+                <div>
+                  <strong>Jeda &amp; Timer</strong>
+                  <p>Timer berhenti saat jeda, saat membaca umpan balik, dan saat konfirmasi keluar. Tekan <kbd>Esc</kbd> untuk menjeda.</p>
+                </div>
+              </div>
+            </section>
+          </aside>
+        </div>
+
+        <section class="panel guide-scoring">
+          <h2 class="subsection-title">Aturan Skor, Bintang, dan Badge</h2>
+          <div class="table-wrap">
+            <table class="data-table">
+              <caption class="sr-only">Aturan penilaian level</caption>
+              <thead>
+                <tr><th scope="col">Komponen</th><th scope="col">Poin</th><th scope="col">Keterangan</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Jawaban benar</td><td><strong>+10</strong></td><td>Per tantangan yang dijawab benar.</td></tr>
+                <tr><td>Jawaban salah</td><td><strong>0</strong></td><td>Tidak ada pengurangan poin tersembunyi.</td></tr>
+                <tr><td>Bonus selesai</td><td><strong>+50</strong></td><td>Didapat jika seluruh tantangan selesai sebelum waktu habis.</td></tr>
+                <tr><td>Bonus sempurna</td><td><strong>+30</strong></td><td>Didapat jika selesai tanpa satu pun jawaban salah.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="guide-formula">
+            <p><strong>Skor maksimal tiap level: 200 poin</strong> (12 × 10 + 50 + 30).</p>
+            <ul class="star-rules">
+              <li><img src="assets/icons/star.svg" alt="" class="inline-icon"><strong>3 bintang</strong> ≥ 95% (190–200): semua jawaban benar.</li>
+              <li><img src="assets/icons/star.svg" alt="" class="inline-icon"><strong>2 bintang</strong> ≥ 80% (160–189): satu jawaban salah.</li>
+              <li><img src="assets/icons/star.svg" alt="" class="inline-icon"><strong>1 bintang</strong> ≥ 60% (120–159): dua sampai lima jawaban salah.</li>
+              <li><img src="assets/icons/star-empty.svg" alt="" class="inline-icon"><strong>0 bintang</strong> &lt; 60%: belum selesai atau masih perlu belajar lagi.</li>
+            </ul>
+            <p class="guide-note">Total Eco Points adalah jumlah <em>skor terbaik</em> dari level yang sudah selesai. Mengulang level tidak menggandakan poin. Jika waktu habis, misi belum selesai: tidak ada bonus, level berikutnya belum terbuka, dan kamu bisa mencoba lagi.</p>
+          </div>
+          <div class="guide-cta-row">
+            <button type="button" class="btn btn--primary" id="guide-cta">
+              <img src="assets/icons/play.svg" alt="" class="btn-icon">
+              <span id="guide-cta-label">Isi Nickname &amp; Mulai</span>
+            </button>
+            <button type="button" class="btn btn--secondary" id="guide-learn-btn">
+              <img src="assets/icons/learn.svg" alt="" class="btn-icon">
+              Baca Materi
+            </button>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- ================= MATERI ================= -->
+    <section id="screen-learn" class="screen" aria-labelledby="learn-title" hidden>
+      <div class="container screen-container">
+        <div id="learn-content"></div>
+      </div>
+    </section>
+
+    <!-- ================= PETA LEVEL / BERMAIN ================= -->
+    <section id="screen-map" class="screen" aria-labelledby="map-title" hidden>
+      <div class="container screen-container">
+        <div id="map-content"></div>
+      </div>
+    </section>
+
+    <!-- ================= PERMAINAN ================= -->
+    <section id="screen-game" class="screen screen--game" aria-label="Area permainan" hidden>
+      <div class="container game-wrap">
+        <header class="game-hud" id="game-hud">
+          <div class="hud-level">
+            <span class="hud-level-badge"><img src="assets/icons/recycle.svg" alt="" id="hud-level-icon"></span>
+            <div class="hud-level-text">
+              <span class="hud-kicker">Level <span id="hud-level-number">1</span></span>
+              <strong id="hud-level-name">Trash Hero</strong>
+            </div>
+          </div>
+          <div class="hud-stats">
+            <div class="hud-stat hud-stat--timer" id="hud-timer-wrap">
+              <img src="assets/icons/clock.svg" alt="" class="hud-stat-icon">
+              <span class="hud-stat-label">Waktu</span>
+              <strong id="hud-timer">01:30</strong>
+            </div>
+            <div class="hud-stat hud-stat--score">
+              <img src="assets/icons/star.svg" alt="" class="hud-stat-icon">
+              <span class="hud-stat-label">Poin</span>
+              <strong id="hud-score">0</strong>
+            </div>
+            <div class="hud-stat hud-stat--step">
+              <img src="assets/icons/target.svg" alt="" class="hud-stat-icon">
+              <span class="hud-stat-label" id="hud-step-label">Tahap 1 dari 12</span>
+            </div>
+          </div>
+          <div class="hud-progress-wrap">
+            <span class="hud-progress-label">Progres <span id="hud-progress">0/12</span></span>
+            <div class="hud-progress" role="progressbar" aria-label="Progres level" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="hud-progress-bar">
+              <span class="hud-progress-fill" id="hud-progress-fill"></span>
+            </div>
+          </div>
+          <div class="hud-actions">
+            <button type="button" class="btn btn--soft btn--sm" id="game-pause-btn">
+              <img src="assets/icons/pause.svg" alt="" class="btn-icon">Jeda
+            </button>
+            <button type="button" class="btn btn--soft btn--sm" id="game-exit-btn">
+              <img src="assets/icons/close.svg" alt="" class="btn-icon">Keluar
+            </button>
+          </div>
+        </header>
+
+        <div class="game-layout">
+          <div class="game-scene" id="game-scene" aria-hidden="true"></div>
+          <div class="game-play">
+            <div class="game-stage" id="game-stage" tabindex="-1"></div>
+            <div class="game-feedback" id="game-feedback" role="status" aria-live="polite" hidden></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= REWARD ================= -->
+    <section id="screen-reward" class="screen" aria-labelledby="reward-title" hidden>
+      <div class="container screen-container">
+        <div id="reward-content"></div>
+      </div>
+    </section>
+
+    <!-- ================= PAPAN PERINGKAT ================= -->
+    <section id="screen-leaderboard" class="screen" aria-labelledby="leaderboard-title" hidden>
+      <div class="container screen-container">
+        <div id="leaderboard-content"></div>
+      </div>
+    </section>
+
+    <!-- ================= KUIS ================= -->
+    <section id="screen-quiz" class="screen" aria-labelledby="quiz-title" hidden>
+      <div class="container screen-container">
+        <div id="quiz-content"></div>
+      </div>
+    </section>
+
+    <!-- ================= PROFIL ================= -->
+    <section id="screen-profile" class="screen" aria-labelledby="profile-title" hidden>
+      <div class="container screen-container">
+        <div id="profile-content"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer-inner">
+      <div class="footer-brand">
+        <img src="assets/icons/leaf.svg" alt="" class="footer-logo">
+        <div>
+          <strong>ECO QUEST: Save Our Planet</strong>
+          <span>Game edukasi lingkungan untuk pelajar. Semua progres tersimpan lokal di browser ini.</span>
+        </div>
+      </div>
+      <p class="footer-note">HTML5 · CSS3 · JavaScript · Tanpa server, tanpa akun</p>
+    </div>
+  </footer>
+
+  <!-- ================= MODAL: NICKNAME ================= -->
+  <div class="modal" id="nickname-modal" role="dialog" aria-modal="true" aria-labelledby="nickname-title" hidden>
+    <div class="modal-card modal-card--sm">
+      <div class="modal-head">
+        <img src="assets/characters/mascot-happy.svg" alt="" class="modal-mascot">
+        <div>
+          <span class="eyebrow">Sebelum Memulai</span>
+          <h2 class="modal-title" id="nickname-title">Siapa nama Eco Guardian kita?</h2>
+        </div>
+      </div>
+      <form id="nickname-form" novalidate>
+        <div class="modal-body">
+          <p class="modal-text">Masukkan nickname (2–20 karakter). Nama ini tampil di papan peringkat lokal dan bisa diubah kapan saja di halaman Profil.</p>
+          <label class="field-label" for="nickname-input">Nickname</label>
+          <input type="text" id="nickname-input" class="text-input" name="nickname" maxlength="20" minlength="2" autocomplete="nickname" placeholder="Contoh: Mira23" aria-describedby="nickname-error nickname-hint" data-autofocus>
+          <p class="field-hint" id="nickname-hint">Gunakan huruf, angka, spasi, titik, garis bawah, atau tanda hubung.</p>
+          <p class="field-error" id="nickname-error" role="alert" hidden></p>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn--ghost" id="nickname-cancel">Batal</button>
+          <button type="submit" class="btn btn--primary" id="nickname-submit">
+            <img src="assets/icons/check.svg" alt="" class="btn-icon">Simpan Nickname
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: INTRO LEVEL ================= -->
+  <div class="modal" id="level-intro-modal" role="dialog" aria-modal="true" aria-labelledby="intro-title" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <img src="assets/characters/mascot-happy.svg" alt="" id="intro-mascot" class="modal-mascot">
+        <div>
+          <span class="eyebrow" id="intro-level-kicker">Level 1 dari 5</span>
+          <h2 class="modal-title" id="intro-title">Trash Hero</h2>
+        </div>
+      </div>
+      <div class="modal-body">
+        <p class="modal-text" id="intro-mission"></p>
+        <div class="intro-facts">
+          <div class="intro-fact"><img src="assets/icons/clock.svg" alt="" class="intro-fact-icon"><span>Waktu</span><strong id="intro-duration">90 detik</strong></div>
+          <div class="intro-fact"><img src="assets/icons/target.svg" alt="" class="intro-fact-icon"><span>Tantangan</span><strong id="intro-count">12</strong></div>
+          <div class="intro-fact"><img src="assets/icons/star.svg" alt="" class="intro-fact-icon"><span>Skor maksimal</span><strong id="intro-max">200 poin</strong></div>
+          <div class="intro-fact"><img src="assets/icons/medal.svg" alt="" class="intro-fact-icon"><span>Badge</span><strong id="intro-badge">Trash Hero</strong></div>
+        </div>
+        <h3 class="intro-subtitle">Cara bermain</h3>
+        <ul class="intro-list" id="intro-instructions"></ul>
+        <p class="modal-note">
+          <img src="assets/icons/info.svg" alt="" class="inline-icon">
+          Timer berhenti saat kamu membaca umpan balik, menjeda permainan, atau membuka konfirmasi keluar.
+        </p>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn--ghost" id="intro-cancel">Kembali ke Peta</button>
+        <button type="button" class="btn btn--primary" id="intro-start" data-autofocus>
+          <img src="assets/icons/play.svg" alt="" class="btn-icon">Mulai Misi
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: JEDA ================= -->
+  <div class="modal" id="pause-modal" role="dialog" aria-modal="true" aria-labelledby="pause-title" hidden>
+    <div class="modal-card modal-card--sm">
+      <div class="modal-head">
+        <img src="assets/characters/mascot-thinking.svg" alt="" class="modal-mascot">
+        <div>
+          <span class="eyebrow">Permainan Dijeda</span>
+          <h2 class="modal-title" id="pause-title">Istirahat sejenak?</h2>
+        </div>
+      </div>
+      <div class="modal-body">
+        <p class="modal-text">Waktumu berhenti selama jeda. Pilih lanjut bermain, mengulang misi dari awal, atau keluar ke peta level.</p>
+      </div>
+      <div class="modal-actions modal-actions--stack">
+        <button type="button" class="btn btn--primary btn--full" id="pause-resume" data-autofocus>
+          <img src="assets/icons/play.svg" alt="" class="btn-icon">Lanjut Bermain
+        </button>
+        <button type="button" class="btn btn--secondary btn--full" id="pause-restart">
+          <img src="assets/icons/reset.svg" alt="" class="btn-icon">Ulangi Misi
+        </button>
+        <button type="button" class="btn btn--ghost btn--full btn--danger-text" id="pause-exit">
+          <img src="assets/icons/close.svg" alt="" class="btn-icon">Keluar ke Peta
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: HASIL LEVEL ================= -->
+  <div class="modal" id="level-result-modal" role="dialog" aria-modal="true" aria-labelledby="result-title" hidden>
+    <div class="modal-card modal-card--wide">
+      <div class="modal-body" id="level-result-content"></div>
+      <div class="modal-actions modal-actions--wrap" id="level-result-actions"></div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: PERAYAAN BADGE ================= -->
+  <div class="modal" id="badge-modal" role="dialog" aria-modal="true" aria-labelledby="badge-modal-name" hidden>
+    <div class="badge-celebration">
+      <div class="badge-confetti" id="badge-confetti" aria-hidden="true"></div>
+      <div class="badge-celebration-card">
+        <span class="eyebrow badge-eyebrow"><img src="assets/icons/sparkle.svg" alt="" class="inline-icon">Badge Baru Terbuka!</span>
+        <img src="assets/badges/badge-trash-hero.svg" alt="" id="badge-modal-image" class="badge-celebration-img">
+        <h2 class="badge-celebration-name" id="badge-modal-name">Trash Hero</h2>
+        <p class="badge-celebration-desc" id="badge-modal-desc"></p>
+        <button type="button" class="btn btn--primary btn--lg" id="badge-continue" data-autofocus>Lanjut</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: KONFIRMASI ================= -->
+  <div class="modal modal--top" id="confirm-modal" role="alertdialog" aria-modal="true" aria-labelledby="confirm-title" aria-describedby="confirm-message" hidden>
+    <div class="modal-card modal-card--sm">
+      <div class="modal-head">
+        <span class="confirm-icon"><img src="assets/icons/warning.svg" alt=""></span>
+        <div>
+          <h2 class="modal-title" id="confirm-title">Konfirmasi</h2>
+        </div>
+      </div>
+      <div class="modal-body">
+        <p class="modal-text" id="confirm-message"></p>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn--ghost" id="confirm-cancel">Batal</button>
+        <button type="button" class="btn btn--primary" id="confirm-ok">Ya, lanjutkan</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- ================= SKRIP ================= -->
+  <script src="js/data.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/scoring.js"></script>
+  <script src="js/timer.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/leaderboard.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/levels.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/quiz.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

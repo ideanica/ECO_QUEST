@@ -1,0 +1,343 @@
+/* ============================================================
+   ECO QUEST – responsive.css
+   Penyesuaian layar sedang, tablet, dan ponsel + dukungan
+   pengurangan gerak (prefers-reduced-motion).
+   ============================================================ */
+
+/* ---------------- Laptop kecil ≤ 1120px ---------------- */
+@media (max-width: 1120px) {
+  .container { padding: 0 20px; }
+  .nav-link { padding: 8px 8px; font-size: 0.85rem; gap: 4px; }
+  .nav-icon { width: 16px; height: 16px; }
+  .profile-chip { max-width: 136px; padding-right: 10px; }
+  .site-header-inner { gap: 10px; }
+  .header-tools { gap: 6px; }
+  .learn-layout { grid-template-columns: 260px minmax(0, 1fr); }
+}
+
+/* ---------------- Navigasi mobile ≤ 980px ---------------- */
+@media (max-width: 980px) {
+  .nav-toggle { display: flex; }
+  .primary-nav {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    right: 0;
+    z-index: 950;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    margin-left: 0;
+    padding: 12px;
+    background: var(--paper);
+    border: 2.5px solid var(--ink);
+    border-radius: 20px;
+    box-shadow: var(--shadow-lg);
+  }
+  .primary-nav.is-open { display: flex; animation: nav-drop 0.22s var(--ease-out) both; }
+  @keyframes nav-drop {
+    from { opacity: 0; transform: translateY(-8px); }
+    to { opacity: 1; transform: none; }
+  }
+  .nav-link {
+    padding: 11px 14px;
+    font-size: 1rem;
+    border-radius: 14px;
+    border-color: transparent;
+    box-shadow: none;
+  }
+  .nav-link.is-active { box-shadow: 0 3px 0 var(--green-900); border-color: var(--ink); }
+  .nav-icon { width: 20px; height: 20px; }
+
+  /* Grid dua kolom → satu kolom */
+  .cover-inner { min-height: 0; padding-top: 34px; padding-bottom: 40px; }
+  .cover-highlights { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .guide-grid { grid-template-columns: 1fr; }
+  .guide-side { position: static; }
+  .learn-layout { grid-template-columns: minmax(0, 1fr); }
+  .learn-nav { position: static; min-width: 0; max-width: 100%; }
+  .learn-nav-list { flex-direction: row; overflow-x: auto; padding: 2px 2px 8px; gap: 8px; max-width: 100%; }
+  .learn-tab { flex: 0 0 218px; }
+  .learn-nav-foot { margin-top: 8px; padding-top: 10px; }
+  .map-hero,
+  .reward-hero,
+  .quiz-hero { grid-template-columns: 1fr; }
+  .map-hero-side { flex-direction: row; flex-wrap: wrap; align-items: center; }
+  .map-hero-side .hero-stats { flex: 1 1 280px; }
+  .reward-hero-art { min-height: 190px; order: -1; justify-content: flex-end; }
+  .reward-guardian { width: 160px; }
+  .reward-hero-badge { width: 86px; right: 8%; }
+  .quiz-hero-side { flex-direction: row; align-items: center; }
+  .quiz-guardian { width: 150px; }
+  .quiz-stat-box { flex: 1; }
+  .level-grid { grid-template-columns: 1fr; }
+  .level-grid .level-card:last-child:nth-child(odd) { grid-column: auto; }
+  .badge-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .quiz-cat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .profile-layout { grid-template-columns: 1fr; }
+  .quiz-result-head { grid-template-columns: auto minmax(0, 1fr); }
+  .quiz-result-guardian { display: none; }
+
+  /* Area permainan */
+  .game-layout { grid-template-columns: 1fr; }
+  .game-scene { position: relative; aspect-ratio: 16 / 8; max-height: 360px; width: 100%; }
+  .game-scene .scene-bg { object-position: center 70%; }
+}
+
+/* ---------------- Tablet ≤ 820px ---------------- */
+@media (max-width: 820px) {
+  .cover-inner { grid-template-columns: 1fr; gap: 6px; padding-top: 28px; padding-bottom: 12px; }
+  .cover-copy { max-width: none; }
+  .cover-art { min-height: 320px; order: 2; margin-top: 6px; }
+  .cover-char--guardian { width: min(46%, 240px); bottom: -30px; right: 8%; }
+  .cover-char--mascot { width: min(30%, 156px); bottom: -20px; right: 48%; }
+  .cover-bubble { top: 72%; right: auto; left: 2%; max-width: 205px; font-size: 0.84rem; }
+  .cover-shade {
+    background: linear-gradient(180deg,
+      rgba(244, 251, 238, 0.97) 0%,
+      rgba(244, 251, 238, 0.93) 46%,
+      rgba(244, 251, 238, 0.45) 72%,
+      rgba(244, 251, 238, 0.05) 100%);
+  }
+  .cover-highlights { margin-top: 26px; gap: 14px; }
+
+  .panel { padding: 20px; }
+  .screen { padding-bottom: 52px; }
+  .screen-container { padding-top: 24px; }
+
+  .reward-hero-art { justify-content: center; order: 0; }
+  .reward-hero-badge { right: 24%; }
+
+  .quiz-options { gap: 10px; }
+  .quiz-footer { flex-direction: column; align-items: stretch; }
+  .quiz-footer .btn { width: 100%; }
+  .quiz-result-head { grid-template-columns: 1fr; text-align: center; justify-items: center; }
+  .quiz-result-copy .section-title { font-size: 1.6rem; }
+  .quiz-result-facts { justify-content: center; }
+  .quiz-separate-note { justify-content: center; text-align: left; }
+  .quiz-result-actions { justify-content: center; }
+
+  .game-hud { gap: 8px 12px; padding: 11px 13px; }
+  .hud-actions { margin-left: 0; }
+  .hud-progress-wrap { order: 5; flex-basis: 100%; }
+  .hud-actions { margin-left: auto; }
+}
+
+/* ---------------- Ponsel besar ≤ 640px ---------------- */
+@media (max-width: 640px) {
+  body { font-size: 15.5px; }
+  .container { padding: 0 14px; }
+  .site-header-inner { gap: 6px; min-height: 66px; }
+  .brand-mark { width: 38px; height: 38px; border-radius: 12px; }
+  .brand-leaf { width: 22px; height: 22px; }
+  .brand-text strong { font-size: 1.02rem; }
+  .brand-text small { display: none; }
+  .header-tools { gap: 4px; margin-left: auto; }
+  .icon-btn { width: 38px; height: 38px; }
+  .icon-btn img { width: 18px; height: 18px; }
+  .profile-chip { height: 38px; padding: 0 8px 0 5px; max-width: 94px; font-size: 0.8rem; }
+  .profile-chip-icon { width: 26px; height: 26px; }
+  .nav-toggle { width: 38px; height: 38px; }
+  .primary-nav { left: -4px; right: -4px; }
+
+  .panel { padding: 16px; border-radius: 20px; }
+  .eyebrow { font-size: 0.7rem; padding: 4px 11px 4px 8px; }
+  .section-lead { font-size: 0.97rem; }
+  .page-head { margin-bottom: 18px; }
+
+  .btn { min-height: 44px; padding: 9px 16px; font-size: 0.95rem; }
+  .btn--lg { min-height: 50px; padding: 11px 20px; font-size: 1rem; }
+  .button-row { gap: 10px; }
+
+  /* Cover */
+  .cover-inner { padding-top: 22px; padding-bottom: 8px; }
+  .cover-title-main { font-size: clamp(2.6rem, 15vw, 3.5rem); }
+  .cover-title-sub { font-size: 1.02rem; padding: 4px 15px 5px; }
+  .cover-lead { font-size: 1rem; margin-top: 16px; }
+  .cover-actions { flex-direction: column; gap: 12px; margin-top: 20px; }
+  .cover-actions .btn { width: 100%; }
+  .cover-stats { margin-top: 18px; }
+  .cover-art { min-height: 280px; }
+  .cover-char--guardian { width: 52%; right: 2%; bottom: -18px; }
+  .cover-char--mascot { width: 34%; right: 46%; bottom: -12px; }
+  .cover-bubble { top: 64%; left: 0; max-width: 180px; padding: 9px 12px; font-size: 0.8rem; }
+  .cover-highlights { grid-template-columns: 1fr; gap: 12px; margin-top: 20px; }
+  .highlight-card { display: grid; grid-template-columns: auto 1fr; column-gap: 14px; align-items: center; padding: 14px 16px; }
+  .highlight-card .highlight-icon { grid-row: 1 / 3; }
+  .highlight-card h2 { margin-top: 0; font-size: 1.02rem; }
+  .highlight-card p { margin-top: 2px; font-size: 0.88rem; }
+
+  /* Petunjuk */
+  .guide-step { padding: 15px; gap: 12px; }
+  .guide-step-num { width: 38px; height: 38px; font-size: 1.1rem; }
+  .guide-step h2 { font-size: 1.05rem; }
+  .guide-step p { font-size: 0.92rem; }
+  .star-rules { grid-template-columns: 1fr; }
+  .guide-cta-row { flex-direction: column; }
+  .guide-cta-row .btn { width: 100%; }
+  .data-table th, .data-table td { padding: 10px 11px; font-size: 0.88rem; }
+
+  /* Materi */
+  .learn-figure { height: 178px; }
+  .learn-article-body { padding: 18px 16px 20px; }
+  .learn-intro { font-size: 0.97rem; }
+  .learn-point { padding: 13px 14px; }
+  .learn-actions { flex-direction: column; align-items: stretch; }
+  .learn-actions .btn,
+  .learn-actions .btn:first-child { width: 100%; margin-right: 0; }
+  .learn-actions-spacer { display: none; }
+  .learn-tab { flex-basis: 200px; }
+
+  /* Peta & hero */
+  .hero-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .map-hero-side { flex-direction: column; align-items: stretch; }
+  .level-thumb { height: 140px; }
+  .level-card-body { padding: 15px 15px 17px; }
+  .level-card-title { font-size: 1.18rem; }
+
+  /* Reward */
+  .badge-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .badge-card-img { width: 96px; height: 106px; }
+  .badge-card-info { padding: 8px 11px 14px; }
+  .badge-card-name { font-size: 0.98rem; }
+  .reward-cta { align-items: stretch; }
+  .reward-cta .button-row { flex-direction: column; align-items: stretch; }
+  .reward-cta .btn { width: 100%; }
+
+  /* Kuis */
+  .quiz-hero { padding: 18px 16px; }
+  .quiz-hero-side { flex-direction: column; }
+  .quiz-guardian { width: 130px; }
+  .quiz-stat-box { width: 100%; }
+  .quiz-cat-grid { grid-template-columns: 1fr; gap: 8px; }
+  .quiz-cat-card { display: grid; grid-template-columns: auto 1fr; column-gap: 11px; align-items: center; padding: 11px 13px; }
+  .quiz-cat-icon { grid-row: 1 / 4; margin: 0; width: 28px; height: 28px; }
+  .quiz-cat-card strong { font-size: 0.96rem; }
+  .quiz-cat-card p { font-size: 0.8rem; }
+  .quiz-option { padding: 10px 12px; gap: 10px; }
+  .quiz-option-letter { width: 34px; height: 34px; }
+  .quiz-option-text { font-size: 0.94rem; }
+  .quiz-score-ring { width: 124px; height: 124px; }
+  .quiz-score-value { font-size: 2.15rem; }
+  .quiz-discussion-item { padding: 12px; }
+  .quiz-discussion-answers { padding-left: 0; }
+
+  /* Peringkat */
+  .leaderboard-panel { padding: 12px; }
+  .leader-table { min-width: 560px; }
+  .leaderboard-foot { align-items: flex-start; }
+
+  /* Profil */
+  .profile-card-top { align-items: flex-start; }
+  .profile-avatar { width: 84px; height: 84px; }
+  .profile-name { font-size: 1.35rem; }
+  .settings-row { flex-wrap: wrap; }
+  .settings-row .switch { margin-left: auto; }
+  .danger-panel .btn { width: 100%; }
+
+  /* Modal */
+  .modal { padding: 10px; align-items: flex-start; }
+  .modal-card { margin: auto; border-radius: 22px; }
+  .modal-head { padding: 18px 18px 0; gap: 10px; }
+  .modal-mascot { width: 62px; height: 62px; }
+  .modal-title { font-size: 1.22rem; }
+  .modal-body { padding: 12px 18px 4px; }
+  .modal-actions { padding: 14px 18px 18px; }
+  .modal-actions--wrap .btn { flex: 1 1 auto; }
+  .intro-facts { grid-template-columns: 1fr; }
+  .result-head { align-items: flex-start; gap: 8px; }
+  .result-mascot { width: 74px; height: 74px; }
+  .star-row--large .star-icon { width: 40px; height: 40px; }
+  .badge-celebration-img { width: 148px; height: 162px; }
+  .badge-celebration-name { font-size: 1.5rem; }
+  .badge-celebration-card { padding: 22px 18px 20px; }
+  .toast { bottom: 16px; width: max-content; max-width: 92vw; }
+
+  /* Permainan */
+  .game-wrap { padding-top: 12px; }
+  .game-hud { border-radius: 18px; padding: 10px 11px; gap: 8px; }
+  .hud-level-badge { width: 38px; height: 38px; border-radius: 11px; }
+  .hud-level-badge img { width: 22px; height: 22px; }
+  .hud-level-text strong { font-size: 0.98rem; }
+  .hud-stats { gap: 5px; flex: 1 1 100%; }
+  .hud-stat { font-size: 0.74rem; padding: 4px 9px; gap: 4px; }
+  .hud-stat strong { font-size: 0.95rem; }
+  .hud-stat-icon { width: 15px; height: 15px; }
+  .hud-actions { order: 3; margin-left: auto; }
+  .hud-progress-wrap { order: 4; }
+  .hud-actions .btn { padding: 6px 11px; }
+  .game-scene { aspect-ratio: 16 / 10; max-height: 300px; min-height: 0; border-radius: 20px; }
+  .scene-mascot-img { width: 54px; height: 54px; }
+  .scene-bubble { font-size: 0.76rem; padding: 6px 10px; }
+  .scene-meter { left: 8px; right: 8px; bottom: 8px; padding: 7px 10px; font-size: 0.76rem; }
+  .scene-meter-head { font-size: 0.74rem; margin-bottom: 3px; }
+  .energy-badge { top: 8px; left: 8px; padding: 6px 10px 6px 7px; }
+  .energy-badge-icon { width: 26px; height: 26px; }
+  .energy-badge strong { font-size: 0.8rem; }
+  .energy-badge span { font-size: 0.68rem; }
+  .master-mascot { width: 82px; height: 82px; }
+  .master-badge { width: 78px; height: 86px; }
+  .challenge { padding: 15px 14px 16px; border-radius: 20px; }
+  .trash-item { width: min(100%, 180px); padding: 10px 14px 9px; }
+  .trash-item-img { width: 88px; height: 88px; }
+  .trash-item-name { font-size: 1rem; }
+  .bins { gap: 6px; }
+  .bin { padding: 8px 4px 10px; border-radius: 14px; }
+  .bin-img { width: 64px; height: 70px; }
+  .bin-label { font-size: 0.86rem; }
+  .bin-sub { font-size: 0.64rem; }
+  .option-grid--2 { grid-template-columns: 1fr; }
+  .option-card { padding: 9px 11px; gap: 10px; }
+  .option-icon-wrap { width: 46px; height: 46px; border-radius: 12px; }
+  .option-icon { max-width: 36px; max-height: 36px; }
+  .option-label { font-size: 0.92rem; }
+  .spot-card { padding: 6px 5px 8px; gap: 3px; border-radius: 12px; bottom: 6%; }
+  .spot-pin { width: 34px; height: 34px; }
+  .spot-icon { max-width: 24px; max-height: 24px; }
+  .spot-label { font-size: 0.68rem; line-height: 1.2; }
+  .game-feedback { padding: 12px; gap: 10px; border-radius: 18px; }
+  .feedback-mascot { width: 56px; height: 56px; }
+  .feedback-title { font-size: 1.04rem; }
+  .feedback-text { font-size: 0.9rem; }
+}
+
+/* ---------------- Ponsel kecil ≤ 400px ---------------- */
+@media (max-width: 400px) {
+  .brand-text strong { font-size: 0.94rem; }
+  .profile-chip { max-width: 74px; padding-right: 6px; }
+  .profile-chip-name { display: none; }
+  .cover-art { min-height: 240px; }
+  .badge-grid { grid-template-columns: 1fr; }
+  .hero-stats { grid-template-columns: 1fr 1fr; }
+  .quiz-option-letter { width: 30px; height: 30px; font-size: 0.88rem; }
+  .hud-stat-label { display: none; }
+  .hud-stat--step .hud-stat-label { display: inline; }
+}
+
+/* ---------------- Layar sangat lebar ---------------- */
+@media (min-width: 1400px) {
+  :root { --container: 1240px; }
+}
+
+/* ---------------- Pengurangan gerak ---------------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .cover-char,
+  .scene-mascot-img,
+  .floating-trash,
+  .scene-fish,
+  .master-mascot,
+  .master-badge {
+    animation: none !important;
+  }
+  .confetti-piece { display: none; }
+}
